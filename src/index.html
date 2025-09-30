@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stunning To‑Do</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container" aria-labelledby="app-title">
+    <header class="header">
+      <h1 id="app-title">To‑Do</h1>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌗</button>
+    </header>
+
+    <section class="add-row" aria-label="Add a new task">
+      <input id="new-task-input" type="text" placeholder="Add a task…" autocomplete="off" maxlength="120" aria-label="Task name">
+      <button id="add-task-btn" type="button">Add</button>
+    </section>
+
+    <section class="controls" aria-label="Filters and stats">
+      <div id="filters" role="group" aria-label="Task filters">
+        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-pill" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-pill" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <div class="spacer"></div>
+      <div id="task-count" aria-live="polite" aria-atomic="true">0 items left</div>
+      <button id="clear-completed-btn" type="button" disabled>Clear completed</button>
+    </section>
+
+    <section aria-label="To‑Do list">
+      <ul id="todo-list" class="todo-list"></ul>
+      <div id="empty-state" class="empty" hidden>No tasks yet. Add your first task!</div>
+      <div id="no-match-state" class="empty" hidden>No matching tasks.</div>
+    </section>
+
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Optional: seed example data for quick testing if storage empty
+    (function seedIfEmpty(){
+      try {
+        const items = JSON.parse(localStorage.getItem('todo.items'));
+        if (!Array.isArray(items) || items.length === 0) {
+          const sample = [
+            { id: 't1', text: 'Wire up inline edit', completed: false },
+            { id: 't2', text: 'Make filters work', completed: true },
+            { id: 't3', text: 'Polish mobile layout', completed: false }
+          ];
+          localStorage.setItem('todo.items', JSON.stringify(sample));
+          if (!localStorage.getItem('todo.filter')) localStorage.setItem('todo.filter', 'all');
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</body>
+</html>
